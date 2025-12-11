@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal - camSeg</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Menú Lateral -->
+        <aside class="sidebar">
+            <div class="sidebar-header"><h1 class="logo">cS</h1></div>
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-link" title="Centro de Comando"><i data-lucide="layout-dashboard"></i><span>Centro de Comando</span></a>
+                <a href="/personal" class="nav-link active" title="Personal"><i data-lucide="users"></i><span>Personal</span></a>
+                <a href="/historial" class="nav-link" title="Historial"><i data-lucide="history"></i><span>Historial</span></a>
+                <a href="/configuracion" class="nav-link" title="Configuración"><i data-lucide="settings"></i><span>Configuración</span></a>
+            </nav>
+            <div class="sidebar-footer"><button id="theme-toggle" class="theme-toggle" title="Cambiar Tema"><i data-lucide="sun"></i></button></div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Gestión de Personal</h2>
+            </header>
+            <div id="personnel-notifications" class="notification-container"></div>
+
+            <div class="content-grid">
+                <!-- Personal Registrado -->
+                <div class="card card-xl">
+                    <h3><i data-lucide="users"></i> Personal Registrado</h3>
+                    <div id="personnel-list" class="personnel-list">
+                        <!-- Los items de personal se cargarán aquí dinámicamente -->
+                        <p id="no-personnel-message">No hay personal registrado en la base de datos.</p>
+                        
+                        <!-- Ejemplo de item de personal (para referencia, se generaría con JS) -->
+                        <!--
+                        <div class="personnel-item" data-personnel-id="1">
+                            <div class="personnel-photo">
+                                <img src="/path/to/photo.jpg" alt="Foto de personal">
+                            </div>
+                            <div class="personnel-info">
+                                <strong data-personnel-name="Juan Pérez">Juan Pérez</strong><br>
+                                <small data-personnel-role="Guardia">Guardia</small>
+                            </div>
+                            <div class="personnel-actions">
+                                <button class="btn btn-sm edit-personnel-btn" title="Editar Personal"><i data-lucide="pencil"></i></button>
+                                <button class="btn btn-sm btn-danger delete-personnel-btn" title="Eliminar"><i data-lucide="trash-2"></i></button>
+                            </div>
+                        </div>
+                        -->
+                    </div>
+                </div>
+
+                <!-- Registrar Nuevo Personal -->
+                <div class="card card-lg">
+                    <h3><i data-lucide="user-plus"></i> Registrar Nuevo Personal</h3>
+                    <form id="addPersonnelForm" class="form-vertical" enctype="multipart/form-data">
+                        <label for="newPersonnelFirstName">Nombre:</label>
+                        <input type="text" id="newPersonnelFirstName" name="first_name" placeholder="Nombre" required>
+                        
+                        <label for="newPersonnelLastName">Apellido:</label>
+                        <input type="text" id="newPersonnelLastName" name="last_name" placeholder="Apellido" required>
+                        
+                        <label for="newPersonnelRole">Rol:</label>
+                        <input type="text" id="newPersonnelRole" name="role" placeholder="ej. Guardia" required>
+                        
+                        <label for="newPersonnelPhoto">Subir Foto:</label>
+                        <!-- Contenedor para la vista previa de la imagen -->
+                        <div class="photo-preview-container">
+                            <img id="newPersonnelPhotoPreview" src="#" alt="Vista previa de la foto" style="display: none;">
+                        </div>
+                        <input type="file" id="newPersonnelPhoto" name="photo" accept="image/*">
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="addPersonnelSubmit">Registrar Personal</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para Editar Personal -->
+    <div id="editPersonnelModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3>Editar Personal</h3>
+            <form id="editPersonnelForm" class="form-vertical" enctype="multipart/form-data">
+                <input type="hidden" id="editPersonnelId" name="id">
+                
+                <label for="editPersonnelFirstName">Nombre:</label>
+                <input type="text" id="editPersonnelFirstName" name="first_name" placeholder="Nombre" required>
+                
+                <label for="editPersonnelLastName">Apellido:</label>
+                <input type="text" id="editPersonnelLastName" name="last_name" placeholder="Apellido" required>
+                
+                <label for="editPersonnelRole">Rol:</label>
+                <input type="text" id="editPersonnelRole" name="role" placeholder="ej. Guardia" required>
+                
+                <label for="editPersonnelPhoto">Cambiar Foto (opcional):</label>
+                <!-- Contenedor para la vista previa de la imagen en el modal -->
+                <div class="photo-preview-container">
+                    <img id="editPersonnelPhotoPreview" src="#" alt="Vista previa de la nueva foto" style="display: none;">
+                </div>
+                <input type="file" id="editPersonnelPhoto" name="photo" accept="image/*">
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    <button type="button" class="btn btn-secondary close-button">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script> <!-- Script principal existente -->
+    <script src="/js/personnel_management.js"></script> <!-- Nuevo script para la gestión de personal -->
+</body>
+</html>

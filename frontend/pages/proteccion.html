@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>camSeg - Protección Inteligente</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="logo">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 6C13.66 6 15 7.34 15 9C15 10.66 13.66 12 12 12C10.34 12 9 10.66 9 9C9 7.34 10.34 6 12 6ZM12 20C9.5 20 7.35 18.83 6 17.09C6.03 15.09 10 14 12 14C13.99 14 17.97 15.09 18 17.09C16.65 18.83 14.5 20 12 20Z" fill="var(--primary)"/></svg>
+            <h1>camSeg</h1>
+        </div>
+        <nav>
+            <a href="/">Centro de Comando</a>
+            <a href="/proteccion" class="active">Protección Inteligente</a>
+            <a href="/personal">Personal</a>
+            <a href="/configuracion">Configuración</a>
+        </nav>
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="theme-toggle">
+                <input type="checkbox" id="theme-toggle" />
+                <div class="slider round"></div>
+            </label>
+        </div>
+    </header>
+
+    <main class="protection-page">
+        <div class="page-title">
+            <h2>Historial de Grabaciones</h2>
+            <p>Explora todos los clips de video guardados por el sistema.</p>
+        </div>
+
+        <section class="recordings-section">
+            <h3>Grabaciones de Incidentes</h3>
+            <div class="recordings-grid" id="recordings-grid">
+                <!-- El proteccion.js llenará esto dinámicamente -->
+                <div class="video-placeholder">
+                    <span class="material-symbols-outlined">hourglass_top</span>
+                    <p>Cargando grabaciones...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/theme.js"></script>
+    <script src="/js/proteccion.js"></script>
+</body>
+</html>

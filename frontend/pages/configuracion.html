@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - camSeg</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Menú Lateral -->
+        <aside class="sidebar">
+            <div class="sidebar-header"><h1 class="logo">cS</h1></div>
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-link" title="Centro de Comando"><i data-lucide="layout-dashboard"></i><span>Centro de Comando</span></a>
+                <a href="/personal" class="nav-link" title="Personal"><i data-lucide="users"></i><span>Personal</span></a>
+                <a href="/historial" class="nav-link" title="Historial"><i data-lucide="history"></i><span>Historial</span></a>
+                <a href="/configuracion" class="nav-link active" title="Configuración"><i data-lucide="settings"></i><span>Configuración</span></a>
+            </nav>
+            <div class="sidebar-footer"><button id="theme-toggle" class="theme-toggle" title="Cambiar Tema"><i data-lucide="sun"></i></button></div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Configuración del Sistema</h2>
+            </header>
+            <div id="camera-notifications" class="notification-container"></div>
+
+            <div class="content-grid">
+                <!-- Gestión de Cámaras -->
+                <div class="card card-xl">
+                    <h3><i data-lucide="camera"></i> Gestión de Cámaras</h3>
+                    <div class="camera-list">
+                        <!-- Ejemplo de cámara en la lista -->
+                        <div class="camera-item" data-camera-id="1">
+                            <div class="camera-info">
+                                <span class="status online"></span>
+                                <strong data-camera-name="CAM-01: Entrada Principal">CAM-01: Entrada Principal</strong><br>
+                                <small data-camera-source="192.168.1.100" data-camera-location="Entrada Principal">192.168.1.100</small>
+                            </div>
+                            <div class="camera-preview">
+                                <!-- Thumbnail se actualizaría cada 3s vía JS -->
+                                <img src="/api/video_feed/0" alt="preview">
+                            </div>
+                            <div class="camera-actions">
+                                <button class="btn btn-sm" title="Editar Cámara"><i data-lucide="pencil"></i></button>
+                                <button class="btn btn-sm" title="Solicitar Control PTZ"><i data-lucide="move"></i></button>
+                                <button class="btn btn-sm btn-danger" title="Eliminar"><i data-lucide="trash-2"></i></button>
+                            </div>
+                        </div>
+                        <div class="camera-item" data-camera-id="3">
+                            <div class="camera-info">
+                                <span class="status offline"></span>
+                                <strong data-camera-name="CAM-03: Perímetro Sur">CAM-03: Perímetro Sur</strong><br>
+                                <small data-camera-source="rtsp://user:pass@192.168.1.102/stream" data-camera -location="Perímetro Sur">rtsp://user:pass@192.168.1.102/stream</small>
+                            </div>
+                            <div class="camera-preview placeholder"><i data-lucide="video-off"></i></div>
+                            <div class="camera-actions">
+                                <button class="btn btn-sm" title="Editar Cámara"><i data-lucide="pencil"></i></button>
+                                <button class="btn btn-sm btn-danger" title="Eliminar"><i data-lucide="trash-2"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Añadir Nueva Cámara -->
+                <div class="card card-lg">
+                    <h3><i data-lucide="plus-circle"></i> Añadir Nueva Cámara</h3>
+                    <form id="addCameraForm" class="form-vertical">
+                        <input type="text" id="newCameraName" placeholder="Nombre (ej. Entrada Principal)">
+                        <input type="text" id="newCameraSource" placeholder="Dirección IP o URL RTSP">
+                        <input type="text" id="newCameraLocation" placeholder="Ubicación (ej. Piso 2, Ala Norte)">
+                        <div class="form-actions"><button type="submit" class="btn btn-primary" id="addCameraSubmit">Probar Conexión y Guardar</button></div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para Editar Cámara -->
+    <div id="editCameraModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3>Editar Cámara</h3>
+            <form id="editCameraForm" class="form-vertical">
+                <input type="hidden" id="editCameraId">
+                <label for="editCameraName">Nombre:</label>
+                <input type="text" id="editCameraName" placeholder="Nombre de la cámara">
+                <label for="editCameraSource">Fuente (IP/URL RTSP):</label>
+                <input type="text" id="editCameraSource" placeholder="Dirección IP o URL RTSP">
+                <label for="editCameraLocation">Ubicación:</label>
+                <input type="text" id="editCameraLocation" placeholder="Ubicación de la cámara">
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    <button type="button" class="btn btn-secondary close-button">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script> <!-- Script principal existente -->
+    <script src="/js/camera_management.js"></script> <!-- Nuevo script para la gestión de cámaras -->
+</body>
+</html>

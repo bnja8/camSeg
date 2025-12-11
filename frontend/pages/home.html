@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Comando - camSeg</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Menú Lateral Compacto -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">cS</h1>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-link active" title="Centro de Comando"><i data-lucide="layout-dashboard"></i><span>Centro de Comando</span></a>
+                <a href="/personal" class="nav-link" title="Personal"><i data-lucide="users"></i><span>Personal</span></a>
+                <a href="/historial" class="nav-link" title="Historial"><i data-lucide="history"></i><span>Historial</span></a>
+                <a href="/configuracion" class="nav-link" title="Configuración"><i data-lucide="settings"></i><span>Configuración</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="theme-toggle" title="Cambiar Tema">
+                    <i data-lucide="sun"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Centro de Comando</h2>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="reload-vectors-btn"><i data-lucide="refresh-cw"></i> Recargar Vectores IA</button>
+                </div>
+            </header>
+
+            <!-- Grid del Dashboard -->
+            <div class="dashboard-grid">
+
+                <!-- Alertas en Vivo -->
+                <div class="card card-xl live-alerts">
+                    <h3><i data-lucide="bell-ring"></i> Alertas en Vivo</h3>
+                    <div class="alert-list" id="live-alerts-container">
+                        <!-- Las alertas se insertarán aquí dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Cámaras en Vivo -->
+                <div class="card card-xxl camera-view">
+                    <h3><i data-lucide="video"></i> Cámaras en Vivo</h3>
+                    <div class="camera-grid" id="camera-grid-container">
+                        <!-- Los feeds de cámara se cargarán aquí dinámicamente -->
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
